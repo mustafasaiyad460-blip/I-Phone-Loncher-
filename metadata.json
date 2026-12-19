@@ -1,0 +1,6 @@
+{
+  "name": "iPhone Launcher",
+  "description": "Transform your Android device into a sleek, fluid iOS-style experience with a master ON/OFF toggle, guided permission wizard, custom home screen, Control Center, Dynamic Island, Lock Screen, and Settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

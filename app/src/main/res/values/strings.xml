@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">iPhone Launcher</string>
+    <string name="accessibility_service_label">iPhone Launcher Gestures</string>
+    <string name="accessibility_service_description">Enables top-edge Control Center and Notification Center swipe gestures, smooth home navigation, and quick screen locking while iPhone Mode is active.</string>
+    <string name="notification_listener_label">iPhone Launcher Notifications</string>
+    <string name="overlay_channel_name">iPhone Mode Overlay</string>
+    <string name="overlay_channel_desc">Keeps status bar, Dynamic Island, Control Center, and Lock Screen overlays responsive.</string>
+    <string name="overlay_notification_title">iPhone Mode Active</string>
+    <string name="overlay_notification_text">Status bar, gestures, and Lock Screen overlays are running. Tap to open controls.</string>
+    <string name="action_disable">Turn Off</string>
+    <string name="master_mode_title">iPhone Mode</string>
+    <string name="master_mode_on">Active</string>
+    <string name="master_mode_off">Off</string>
+    <string name="setup_wizard_title">Permission Setup</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_pending">Pending</string>
+    <string name="open_home_screen">Open Home Screen</string>
+    <string name="open_settings">iOS Settings</string>
+    <string name="open_lock_screen">Preview Lock Screen</string>
+    <string name="restore_launcher_title">Switch Back to Default Launcher</string>
+    <string name="restore_launcher_message">iPhone Mode has stopped all overlays. Choose your previous Android launcher to restore the standard home screen.</string>
+    <string name="spotlight_hint">Search apps &amp; shortcuts</string>
+    <string name="app_library_title">App Library</string>
+    <string name="edit_home_screen">Edit Home Screen</string>
+    <string name="rename_app">Rename App</string>
+    <string name="change_icon">Change Icon</string>
+    <string name="app_info">App Info</string>
+    <string name="uninstall_app">Uninstall</string>
+    <string name="done">Done</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+</resources>
