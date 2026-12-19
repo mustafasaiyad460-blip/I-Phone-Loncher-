@@ -6,6 +6,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -63,6 +65,12 @@ class SystemAppsRepository(private val context: Context) {
                     val origLabel = info.loadLabel(pm)?.toString()?.ifBlank { pkg } ?: pkg
                     val mapping = mapToIosMetadata(pkg, origLabel)
                     val ov = overrides[pkg]
+                    val drawable = runCatching { info.loadIcon(pm) }.getOrNull()
+                    val cachedBmp = if (drawable != null && (ov?.iconPackId ?: mapping.iconId) == BuiltInIconPack.ANDROID_ORIGINAL.id) {
+                        runCatching { drawable.toBitmap(144, 144).asImageBitmap() }.getOrNull()
+                    } else {
+                        null
+                    }
                     InstalledApp(
                         packageName = pkg,
                         activityName = info.activityInfo.name,
@@ -71,7 +79,8 @@ class SystemAppsRepository(private val context: Context) {
                         category = mapping.category,
                         iosIconId = ov?.iconPackId ?: mapping.iconId,
                         customImageUri = ov?.customImageUri,
-                        originalIcon = runCatching { info.loadIcon(pm) }.getOrNull()
+                        originalIcon = drawable,
+                        iconBitmap = cachedBmp
                     )
                 }
                 .sortedBy { it.displayLabel.lowercase() }

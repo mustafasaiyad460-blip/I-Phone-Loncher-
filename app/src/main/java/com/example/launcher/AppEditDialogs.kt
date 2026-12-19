@@ -250,6 +250,7 @@ fun FolderOverlayModal(
                                 iconId = app.iosIconId,
                                 customImageUri = app.customImageUri,
                                 originalIcon = app.originalIcon,
+                                iconBitmap = app.iconBitmap,
                                 size = 60.dp
                             )
                             Spacer(modifier = Modifier.height(6.dp))

@@ -191,7 +191,13 @@ fun DynamicIslandPill(
                             Spacer(modifier = Modifier.width(26.dp))
                         }
                         else -> {
-                            Spacer(modifier = Modifier.width(56.dp))
+                            Spacer(modifier = Modifier.width(54.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(9.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(0xFF0E1324))
+                            )
                         }
                     }
                 }

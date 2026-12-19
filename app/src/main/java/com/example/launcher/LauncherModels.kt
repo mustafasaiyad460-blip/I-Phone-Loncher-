@@ -1,6 +1,7 @@
 package com.example.launcher
 
 import android.graphics.drawable.Drawable
+import androidx.compose.ui.graphics.ImageBitmap
 
 enum class AppCategory(val displayName: String) {
     SUGGESTIONS("Suggestions"),
@@ -75,7 +76,8 @@ data class InstalledApp(
     val customImageUri: String? = null,
     val isInternal: Boolean = false,
     val internalRoute: String? = null,
-    val originalIcon: Drawable? = null
+    val originalIcon: Drawable? = null,
+    val iconBitmap: ImageBitmap? = null
 )
 
 enum class WallpaperOption(val id: String, val title: String) {
@@ -160,6 +162,7 @@ enum class AppScreen {
 }
 
 data class LauncherSettings(
+    val themeVersion: Int = 2,
     val iphoneModeEnabled: Boolean = false,
     val darkMode: Boolean = true,
     val wallpaper: WallpaperOption = WallpaperOption.AURORA,
@@ -168,17 +171,17 @@ data class LauncherSettings(
     val iconSizeDp: Int = 60,
     val showLabels: Boolean = true,
     val largeIcons: Boolean = false,
-    val iconAppearance: IconAppearanceStyle = IconAppearanceStyle.LIQUID_GLASS,
+    val iconAppearance: IconAppearanceStyle = IconAppearanceStyle.DEFAULT,
     val iconTint: IconTintPreset = IconTintPreset.SKY_BLUE,
     val surfaceMaterial: SurfaceMaterialMode = SurfaceMaterialMode.LIQUID_GLASS,
     val lockClockGlass: Boolean = true,
     val lockClockTall: Boolean = true,
     val lockLeftShortcut: LockShortcutAction = LockShortcutAction.FLASHLIGHT,
     val lockRightShortcut: LockShortcutAction = LockShortcutAction.CAMERA,
-    val actionButtonEnabled: Boolean = true,
+    val actionButtonEnabled: Boolean = false,
     val actionButtonAction: ActionButtonAction = ActionButtonAction.FLASHLIGHT,
-    val cameraControlEnabled: Boolean = true,
-    val animationSpeed: AnimationSpeed = AnimationSpeed.NORMAL,
+    val cameraControlEnabled: Boolean = false,
+    val animationSpeed: AnimationSpeed = AnimationSpeed.CRISP,
     val dynamicIslandEnabled: Boolean = true,
     val assistiveTouchEnabled: Boolean = false,
     val assistivePosition: AssistivePosition = AssistivePosition.RIGHT_MID,

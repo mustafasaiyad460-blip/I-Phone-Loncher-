@@ -257,15 +257,20 @@ fun LockScreenOverlay(
                     color = baseClockColor.copy(alpha = 0.9f)
                 )
 
-                // iOS 26 Adaptive Tall Glass Clock
+                // iOS 26 Adaptive Tall Glass Clock with subtle depth glow
                 Text(
                     text = timeText,
                     style = MaterialTheme.typography.displayLarge.copy(
                         fontFamily = clockFamily,
-                        fontSize = if (settings.lockClockTall) 114.sp else 86.sp,
-                        lineHeight = if (settings.lockClockTall) 114.sp else 88.sp,
+                        fontSize = if (settings.lockClockTall) 118.sp else 88.sp,
+                        lineHeight = if (settings.lockClockTall) 116.sp else 90.sp,
                         fontWeight = FontWeight.Bold,
-                        letterSpacing = (-3.5).sp
+                        letterSpacing = (-3.8).sp,
+                        shadow = androidx.compose.ui.graphics.Shadow(
+                            color = Color.Black.copy(alpha = 0.28f),
+                            offset = androidx.compose.ui.geometry.Offset(0f, 6f),
+                            blurRadius = 24f
+                        )
                     ),
                     color = displayClockColor,
                     modifier = Modifier.graphicsLayer {

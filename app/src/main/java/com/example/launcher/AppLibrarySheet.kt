@@ -114,6 +114,7 @@ fun AppLibraryPage(
                             iconId = app.iosIconId,
                             customImageUri = app.customImageUri,
                             originalIcon = app.originalIcon,
+                            iconBitmap = app.iconBitmap,
                             size = 56.dp
                         )
                         Spacer(modifier = Modifier.height(4.dp))
@@ -167,12 +168,12 @@ fun AppLibraryPage(
                                 ) {
                                     topThree.getOrNull(0)?.let { app ->
                                         Box(modifier = Modifier.clickable { onLaunchApp(app) }) {
-                                            IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, 60.dp)
+                                            IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, app.iconBitmap, 60.dp)
                                         }
                                     }
                                     topThree.getOrNull(1)?.let { app ->
                                         Box(modifier = Modifier.clickable { onLaunchApp(app) }) {
-                                            IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, 60.dp)
+                                            IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, app.iconBitmap, 60.dp)
                                         }
                                     }
                                 }
@@ -183,7 +184,7 @@ fun AppLibraryPage(
                                 ) {
                                     topThree.getOrNull(2)?.let { app ->
                                         Box(modifier = Modifier.clickable { onLaunchApp(app) }) {
-                                            IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, 60.dp)
+                                            IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, app.iconBitmap, 60.dp)
                                         }
                                     }
                                     if (remainder.isNotEmpty()) {
@@ -201,12 +202,12 @@ fun AppLibraryPage(
                                             ) {
                                                 remainder.getOrNull(0)?.let { a ->
                                                     Box(modifier = Modifier.clickable { onLaunchApp(a) }) {
-                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, 24.dp)
+                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, a.iconBitmap, 24.dp)
                                                     }
                                                 }
                                                 remainder.getOrNull(1)?.let { a ->
                                                     Box(modifier = Modifier.clickable { onLaunchApp(a) }) {
-                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, 24.dp)
+                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, a.iconBitmap, 24.dp)
                                                     }
                                                 }
                                             }
@@ -216,12 +217,12 @@ fun AppLibraryPage(
                                             ) {
                                                 remainder.getOrNull(2)?.let { a ->
                                                     Box(modifier = Modifier.clickable { onLaunchApp(a) }) {
-                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, 24.dp)
+                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, a.iconBitmap, 24.dp)
                                                     }
                                                 }
                                                 remainder.getOrNull(3)?.let { a ->
                                                     Box(modifier = Modifier.clickable { onLaunchApp(a) }) {
-                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, 24.dp)
+                                                        IosAppIconTile(a.iosIconId, a.customImageUri, a.originalIcon, a.iconBitmap, 24.dp)
                                                     }
                                                 }
                                             }

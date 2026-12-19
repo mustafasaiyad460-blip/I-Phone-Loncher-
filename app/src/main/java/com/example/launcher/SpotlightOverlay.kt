@@ -200,7 +200,7 @@ fun SpotlightOverlay(
                                         .weight(1f)
                                         .clickable { onLaunchApp(app) }
                                 ) {
-                                    IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, 54.dp)
+                                    IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, app.iconBitmap, 54.dp)
                                     Spacer(modifier = Modifier.height(6.dp))
                                     Text(
                                         text = app.displayLabel,
@@ -265,7 +265,7 @@ fun SpotlightOverlay(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, 42.dp)
+                                IosAppIconTile(app.iosIconId, app.customImageUri, app.originalIcon, app.iconBitmap, 42.dp)
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
                                         text = app.displayLabel,

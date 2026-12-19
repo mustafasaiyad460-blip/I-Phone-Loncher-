@@ -74,7 +74,7 @@ fun IosStatusBarOverlay(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = (topInset - 2.dp).coerceAtLeast(6.dp), start = 20.dp, end = 18.dp)
+            .padding(top = topInset.coerceAtLeast(10.dp), start = 22.dp, end = 20.dp)
     ) {
         Row(
             modifier = Modifier

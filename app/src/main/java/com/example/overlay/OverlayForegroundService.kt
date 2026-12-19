@@ -91,6 +91,17 @@ class OverlayForegroundService : Service() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 if (intent?.action == Intent.ACTION_SCREEN_OFF) {
                     OverlayBridge.emitCommand(OverlayCommand.LockScreen)
+                    runCatching {
+                        val lockIntent = Intent(this@OverlayForegroundService, MainActivity::class.java).apply {
+                            addFlags(
+                                Intent.FLAG_ACTIVITY_NEW_TASK or
+                                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+                            )
+                            putExtra(MainActivity.EXTRA_SHOW_LOCK_SCREEN, true)
+                        }
+                        startActivity(lockIntent)
+                    }
                 }
             }
         }

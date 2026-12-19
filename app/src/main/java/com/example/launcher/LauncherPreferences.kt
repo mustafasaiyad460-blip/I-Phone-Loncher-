@@ -37,7 +37,18 @@ class LauncherPreferences(private val context: Context) {
             if (raw.isNullOrBlank()) {
                 LauncherSettings()
             } else {
-                runCatching { settingsAdapter.fromJson(raw) }.getOrNull() ?: LauncherSettings()
+                val parsed = runCatching { settingsAdapter.fromJson(raw) }.getOrNull() ?: LauncherSettings()
+                if (parsed.themeVersion < 2) {
+                    parsed.copy(
+                        themeVersion = 2,
+                        iconAppearance = IconAppearanceStyle.DEFAULT,
+                        actionButtonEnabled = false,
+                        cameraControlEnabled = false,
+                        animationSpeed = AnimationSpeed.CRISP
+                    )
+                } else {
+                    parsed
+                }
             }
         }
 

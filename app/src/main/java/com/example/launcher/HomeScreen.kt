@@ -395,14 +395,16 @@ fun HomeScreen(
                 }
             }
 
-            // Paged Home Screen + App Library
+            // Paged Home Screen + App Library (pre-render adjacent page for zero-lag swiping)
             HorizontalPager(
                 state = pagerState,
+                beyondViewportPageCount = 1,
+                key = { page -> "home_page_$page" },
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .graphicsLayer {
-                        val s = 0.88f + 0.12f * flyInProgress.value
+                        val s = 0.92f + 0.08f * flyInProgress.value
                         scaleX = s
                         scaleY = s
                         alpha = flyInProgress.value
@@ -557,19 +559,28 @@ fun HomeScreen(
                 }
             }
 
-            // Floating Liquid Glass Dock
+            // Lush Translucent iPhone Glass Dock
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
                     .padding(horizontal = 14.dp, vertical = 10.dp)
+                    .clip(RoundedCornerShape(34.dp))
+                    .background(
+                        androidx.compose.ui.graphics.Brush.verticalGradient(
+                            listOf(
+                                Color(0xFF282C38).copy(alpha = if (isLiquid) 0.56f else 0.82f),
+                                Color(0xFF171922).copy(alpha = if (isLiquid) 0.62f else 0.88f)
+                            )
+                        )
+                    )
                     .frostedGlass(
                         cornerRadius = 34.dp,
-                        tintAlpha = 0.34f,
-                        borderAlpha = 0.28f,
+                        tintAlpha = 0.14f,
+                        borderAlpha = 0.24f,
                         isLiquidGlass = isLiquid
                     )
-                    .padding(horizontal = 14.dp, vertical = 12.dp)
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -597,6 +608,7 @@ fun HomeScreen(
                                 iconId = app.iosIconId,
                                 customImageUri = app.customImageUri,
                                 originalIcon = app.originalIcon,
+                                iconBitmap = app.iconBitmap,
                                 size = effectiveIconSize,
                                 appearance = settings.iconAppearance,
                                 tintPreset = settings.iconTint
@@ -759,6 +771,7 @@ private fun HomeAppIconCell(
                 iconId = app.iosIconId,
                 customImageUri = app.customImageUri,
                 originalIcon = app.originalIcon,
+                iconBitmap = app.iconBitmap,
                 size = iconSize,
                 appearance = appearance,
                 tintPreset = tintPreset
@@ -864,15 +877,15 @@ private fun FolderIconCell(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    preview.getOrNull(0)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, iconSize * 0.35f, appearance, tintPreset) }
-                    preview.getOrNull(1)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, iconSize * 0.35f, appearance, tintPreset) }
+                    preview.getOrNull(0)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, it.iconBitmap, iconSize * 0.35f, appearance, tintPreset) }
+                    preview.getOrNull(1)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, it.iconBitmap, iconSize * 0.35f, appearance, tintPreset) }
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    preview.getOrNull(2)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, iconSize * 0.35f, appearance, tintPreset) }
-                    preview.getOrNull(3)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, iconSize * 0.35f, appearance, tintPreset) }
+                    preview.getOrNull(2)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, it.iconBitmap, iconSize * 0.35f, appearance, tintPreset) }
+                    preview.getOrNull(3)?.let { IosAppIconTile(it.iosIconId, it.customImageUri, it.originalIcon, it.iconBitmap, iconSize * 0.35f, appearance, tintPreset) }
                 }
             }
         }

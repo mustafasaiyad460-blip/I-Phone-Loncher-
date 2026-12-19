@@ -1,8 +1,13 @@
 package com.example
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -55,15 +60,33 @@ import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
 
+    companion object {
+        const val EXTRA_SHOW_LOCK_SCREEN = "com.example.extra.SHOW_LOCK_SCREEN"
+    }
+
     private val viewModel: LauncherViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        handleHomeIntent(intent)
+        configureLockScreenWindowFlags()
+        handleIncomingIntent(intent)
 
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+            // Hide Android's native status bar on Home, Lock Screen & StandBy so only the sleek iOS status bar is visible
+            val hideNativeStatusBar = state.currentScreen == AppScreen.HOME || state.isLocked || state.showStandBy
+            LaunchedEffect(hideNativeStatusBar) {
+                val controller = WindowCompat.getInsetsController(window, window.decorView)
+                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                if (hideNativeStatusBar) {
+                    controller.hide(WindowInsetsCompat.Type.statusBars())
+                } else {
+                    controller.show(WindowInsetsCompat.Type.statusBars())
+                }
+            }
+
             IphoneLauncherTheme(darkTheme = state.settings.darkMode) {
                 IphoneLauncherRoot(viewModel = viewModel)
             }
@@ -72,12 +95,30 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        handleHomeIntent(intent)
+        handleIncomingIntent(intent)
     }
 
-    private fun handleHomeIntent(intent: Intent?) {
-        if (intent?.hasCategory(Intent.CATEGORY_HOME) == true) {
-            viewModel.navigateTo(AppScreen.HOME)
+    private fun configureLockScreenWindowFlags() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(
+                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+            )
+        }
+    }
+
+    private fun handleIncomingIntent(intent: Intent?) {
+        when {
+            intent?.getBooleanExtra(EXTRA_SHOW_LOCK_SCREEN, false) == true -> {
+                viewModel.lockNow()
+            }
+            intent?.hasCategory(Intent.CATEGORY_HOME) == true -> {
+                viewModel.navigateTo(AppScreen.HOME)
+            }
         }
     }
 }
